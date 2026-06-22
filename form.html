@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autodiagnóstico | Teams Código de Red</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --verde-neon: #39FF14;
+            --gris-carbon: #121212;
+            --gris-oscuro: #1E1E1E;
+            --blanco-humo: #F5F5F5;
+            --texto-suave: #B0B0B0;
+            --azul-info: #e3f2fd;
+            --azul-texto: #0d47a1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--gris-carbon);
+            color: var(--blanco-humo);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--gris-carbon);
+            padding: 20px 10%;
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .form-card {
+            background-color: var(--blanco-humo);
+            color: var(--gris-carbon);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h1, h2 { font-family: 'Montserrat', sans-serif; }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-section { margin-bottom: 30px; }
+        .form-section h3 { 
+            border-bottom: 2px solid var(--verde-neon); 
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .checkbox-group input {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            accent-color: var(--verde-neon);
+        }
+
+        .opcional {
+            font-size: 0.8rem;
+            color: #888;
+            margin-left: 5px;
+        }
+
+        .btn-calc {
+            background-color: var(--verde-neon);
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: transform 0.2s;
+        }
+
+        .btn-calc:active {
+            transform: scale(0.98);
+        }
+
+        #alerta-logistica {
+            background-color: var(--azul-info);
+            color: var(--azul-texto);
+            padding: 12px;
+            border-radius: 5px;
+            border: 1px solid #bbdefb;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            display: none;
+            line-height: 1.4;
+        }
+
+        #resultado {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .riesgo-alto { background-color: #ff4d4d; color: white; }
+        .riesgo-medio { background-color: #ffad33; color: black; }
+        .riesgo-bajo { background-color: #2ecc11; color: white; }
+
+        .btn-whatsapp {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #25d366;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #222;
+            color: #ccc;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" style="text-decoration: none;">
+        <h2 style="color: var(--verde-neon); margin: 0;">
+            TEAMS CÓDIGO DE RED
+        </h2>
+    </a>
+</header>
+
+<div class="container">
+    <div class="form-card">
+        <h1>Autodiagnóstico de Instalación Eléctrica</h1>
+        <p class="subtitle">Evalúa el estado técnico de tu empresa para asegurar la continuidad operativa.</p>
+
+        <form id="checklistForm" action="https://formspree.io/f/ing.marco.tel@gmail.com" method="POST">
+            
+            <div class="form-section">
+                <h3>Tus datos</h3>
+                <div class="input-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="input-group">
+                    <label for="empresa">Empresa:</label>
+                    <input type="text" id="empresa" name="empresa" required placeholder="Nombre de tu empresa">
+                </div>
+                
+                <div class="input-group">
+                    <label for="estado">Estado:</label>
+                    <select id="estado" name="estado" required onchange="actualizarMunicipios()">
+                        <option value="">Selecciona un estado...</option>
+                        <option value="CDMX">Ciudad de México</option>
+                        <option value="Edomex">Estado de México</option>
+                        <option value="Hidalgo">Hidalgo</option>
+                        <option value="Otro">Otro (Sujeto a revisión de logística)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="municipio">Municipio / Alcaldía:</label>
+                    <select id="municipio" name="municipio" required onchange="verificarLogistica()">
+                        <option value="">Selecciona primero un estado...</option>
+                    </select>
+                </div>
+
+                <div id="alerta-logistica">
+                    ℹ️ <strong>Nota de ubicación:</strong> Estás fuera de nuestra zona de cobertura base; nuestro equipo analizará tu ubicación exacta para determinar si es posible integrarlo en nuestra cobertura actual sin costo adicional o si aplican viáticos.
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Correo:</label>
+                    <input type="email" id="email" name="_replyto" required placeholder="correo@empresa.com">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>1. Documentación Técnica (Planos)</h3>
+                <label class="checkbox-group"><input type="checkbox" name="DiagramaUnifilar" class="required-item"> Diagrama unifilar</label>
+                <label class="checkbox-group"><input type="checkbox" name="CuadrosCarga" class="required-item"> Cuadros de carga</label>
+                <label class="checkbox-group"><input type="checkbox" name="Subestacion" class="required-item"> Subestación</label>
+                <label class="checkbox-group"><input type="checkbox" name="SistemaTierras" class="required-item"> Sistema de tierras</label>
+                <label class="checkbox-group"><input type="checkbox" name="Fuerza" class="required-item"> Fuerza</label>
+                <label class="checkbox-group"><input type="checkbox" name="AlimentadoresGenerales" class="required-item"> Alimentadores generales</label>
+                <label class="checkbox-group"><input type="checkbox" name="SistemaPararrayos" class="required-item"> Sistema de pararrayos</label>
+                <label class="checkbox-group"><input type="checkbox" name="Alumbrado" class="required-item"> Alumbrado</label>
+                <label class="checkbox-group"><input type="checkbox" name="Contactos" class="required-item"> Contactos</label>
+                <label class="checkbox-group"><input type="checkbox" name="UVIE"> Dictamen UVIE vigente <span class="opcional">(Opcional)</span></label>
+            </div>
+
+            <div class="form-section">
+                <h3>2. Calidad de Potencia y Parámetros</h3>
+                <label class="checkbox-group"><input type="checkbox" name="FactorPotencia" class="required-item"> Factor de potencia adecuado</label>
+                <label class="checkbox-group"><input type="checkbox" name="Armonicas" class="required-item"> Estudio de calidad de Energía</label>
+            </div>
+
+            <div class="form-section">
+                <h3>3. Seguridad y Protecciones</h3>
+                <label class="checkbox-group"><input type="checkbox" name="CortoCircuito" class="required-item"> Estudio de Corto Circuito</label>
+                <label class="checkbox-group"><input type="checkbox" name="CoordProtecciones" class="required-item"> Coordinación de Protecciones</label>
+                <label class="checkbox-group"><input type="checkbox" name="ArcoElectrico" class="required-item"> Estudio de Arco Eléctrico</label>
+            </div>
+
+            <input type="hidden" name="Resultado_Diagnostico" id="diagHidden">
+
+            <button type="button" class="btn-calc" onclick="procesarTodo()">Obtener Resultados</button>
+        </form>
+
+        <div id="resultado">
+            <h2 id="nivelTitulo" style="margin-top: 0;"></h2>
+            <p id="nivelDesc"></p>
+            <p style="font-size: 0.8rem; margin-top: 15px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 10px;">
+                (Se ha enviado una copia de este diagnóstico a nuestro equipo de ingeniería)
+            </p>
+            <a href="https://wa.me/+525660500435" target="_blank" class="btn-whatsapp">Hablar con un Especialista</a>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 1996-2026 Teams Código de Red - Ingeniería de Corazón.</p>
+    <p style="margin-top: 5px;">Zumpango, Edo. de México.</p>
+    <p style="margin-top: 10px; opacity: 0.7;">Desing by MJ.Dev</p>
+</footer>
+
+<script>
+    // Configuración de Municipios (Listas Actualizadas)
+    const municipiosPorEstado = {
+        "CDMX": [
+            "Azcapotzalco", "Benito Juárez", "Cuauhtémoc", "Coyoacán", 
+            "Gustavo A. Madero", "Iztapalapa", "Tlalpan", 
+            "Otro (Sujeto a revisión de logística)"
+        ],
+        "Edomex": [
+            "Apaxco", "Acolman", "Atizapán de Zaragoza", "Cuautitlán Izcalli", 
+            "Chapa de Mota", "Ecatepec", "Huehuetoca", "Hueypoxtla", 
+            "Huixquilucan", "Jilotepec", "Naucalpan", "Nextlalpan", 
+            "Nicolás Romero", "Tecámac", "Teoloyucan", "Tequixquiac", 
+            "Tepotzotlán", "Tlalnepantla", "Tultitlán", "Villa del Carbón", 
+            "Zumpango", "Otro (Sujeto a revisión de logística)"
+        ],
+        "Hidalgo": [
+            "Atotonilco de Tula", "Pachuca de Soto", "Tepeji del Río", 
+            "Tizayuca", "Tula de Allende", "Villa de Tezontepec", 
+            "Otro (Sujeto a revisión de logística)"
+        ],
+        "Otro": ["Cualquier municipio (Sujeto a revisión de logística)"]
+    };
+
+    function actualizarMunicipios() {
+        const estadoSel = document.getElementById("estado");
+        const municipioSel = document.getElementById("municipio");
+        const estadoAct = estadoSel.value;
+
+        municipioSel.innerHTML = '<option value="">Selecciona un municipio...</option>';
+
+        if (estadoAct && municipiosPorEstado[estadoAct]) {
+            municipiosPorEstado[estadoAct].forEach(mun => {
+                let opt = document.createElement("option");
+                opt.value = mun;
+                opt.text = mun;
+                municipioSel.add(opt);
+            });
+        }
+        verificarLogistica();
+    }
+
+    function verificarLogistica() {
+        const estado = document.getElementById("estado").value;
+        const municipio = document.getElementById("municipio").value;
+        const alerta = document.getElementById("alerta-logistica");
+
+        // Activa la alerta si es "Otro" o si el municipio contiene "revisión" o "logística"
+        if (estado === "Otro" || municipio.includes("revisión") || municipio.includes("logística")) {
+            alerta.style.display = "block";
+        } else {
+            alerta.style.display = "none";
+        }
+    }
+
+    function procesarTodo() {
+        const nombre = document.getElementById('nombre').value;
+        const empresa = document.getElementById('empresa').value;
+        const estado = document.getElementById('estado').value;
+        const municipio = document.getElementById('municipio').value;
+        const email = document.getElementById('email').value;
+
+        if(!nombre || !empresa || !estado || !municipio || !email) {
+            alert("Por favor, completa todos tus datos de contacto.");
+            return;
+        }
+
+        const itemsObligatorios = document.querySelectorAll('.required-item');
+        const checkeds = Array.from(itemsObligatorios).filter(i => i.checked).length;
+        const total = itemsObligatorios.length;
+        const faltantes = total - checkeds;
+        
+        const resDiv = document.getElementById('resultado');
+        const titulo = document.getElementById('nivelTitulo');
+        const desc = document.getElementById('nivelDesc');
+        const diagInput = document.getElementById('diagHidden');
+
+        resDiv.style.display = "block";
+        let statusTexto = "";
+
+        if (faltantes >= 7) {
+            resDiv.className = "riesgo-alto";
+            statusTexto = "ESTADO CRÍTICO";
+            desc.innerText = "ALERTA: Tu instalación carece de la mayoría de los estudios normativos. Existe un riesgo inminente de fallas o sanciones.";
+        } else if (faltantes >= 1) {
+            resDiv.className = "riesgo-medio";
+            statusTexto = "ESTADO PREVENTIVO";
+            desc.innerText = "OBSERVACIÓN: Se detectaron omisiones técnicas importantes. Tu empresa podría estar fuera del cumplimiento del Código de Red.";
+        } else {
+            resDiv.className = "riesgo-bajo";
+            statusTexto = "ESTADO ÓPTIMO";
+            desc.innerText = "FELICIDADES: Tu infraestructura cuenta con el respaldo técnico necesario para una operación segura y eficiente.";
+        }
+
+        titulo.innerText = statusTexto;
+        diagInput.value = statusTexto;
+
+        const form = document.getElementById('checklistForm');
+        const formData = new FormData(form);
+        
+        fetch(form.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        }).then(response => {
+            if (response.ok) console.log("Diagnóstico enviado exitosamente.");
+        });
+
+        resDiv.scrollIntoView({behavior: "smooth"});
+    }
+</script>
+
+</body>
+</html>

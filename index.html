@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teams Código de Red | Expertos en Normatividad Eléctrica</title>
+    <meta name="description" content="Servicios ingeniería eléctrica y cumplimiento de Código de Red. Evita multas.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #003366;
+            --secondary-blue: #00509d;
+            --accent-orange: #ff8c00;
+            --verde-neon: #39FF14;
+            --light-gray: #f4f4f4;
+            --text-dark: #333;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        header {
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.85)), 
+                        url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        header a {
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            filter: brightness(1.2);
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            max-width: 900px;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        /* Servicios */
+        .services {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-blue);
+            margin-bottom: 40px;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--light-gray);
+            padding: 25px;
+            border-left: 5px solid var(--verde-neon);
+            border-radius: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .service-card h3 {
+            color: var(--secondary-blue);
+            margin-bottom: 10px;
+        }
+
+        /* Por qué elegirnos */
+        .why-us {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .why-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .why-item {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .why-item i {
+            font-size: 2.5rem;
+            color: var(--verde-neon);
+            margin-bottom: 15px;
+        }
+
+        /* Contacto y Botones */
+        .cta-section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+        }
+
+        .btn-download {
+            background-color: var(--secondary-blue);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        /* Botón Ir Arriba (Flecha) */
+        #btnArriba {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            outline: none;
+            background-color: var(--verde-neon);
+            color: black;
+            cursor: pointer;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        #btnArriba:hover {
+            background-color: var(--white);
+            transform: scale(1.2);
+        }
+
+        footer {
+            background: #222;
+            color: #ccc;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .subtitle { font-size: 1.1rem; }
+            #btnArriba { right: 15px; bottom: 15px; padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="irArriba()" id="btnArriba" title="Volver al inicio">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <header id="inicio">
+        <a href="index.html">
+            <h1 style="color: var(--verde-neon); cursor: pointer; display: inline-block; margin: 0;">
+                TEAMS CÓDIGO DE RED
+            </h1>
+        </a>
+        <h2>Cumplimiento de Código de Red y Normatividad Eléctrica</h2>
+        <p class="subtitle">Evita multas de la CRE y asegura la continuidad operativa de tu empresa.</p>
+ <p style="margin-bottom: 20px; font-size: 1.1rem;"><i class="fas fa-map-marker-alt" style="color: var(--verde-neon);"></i> Sede Central: Zumpango, Estado de México</p>
+        <a href="#contacto" class="btn btn-download">Solicitar Diagnóstico</a>
+    </header>
+
+    <section class="services">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Estudio Eléctrico de Calidad de Potencia</h3>
+                <p>Medición exhaustiva con analizador de redes para identificar anomalías.</p>
+            </div>
+            <div class="service-card">
+                <h3>Estudio de Corto Circuito</h3>
+                <p>Análisis riguroso bajo normatividad internacional IEEE, IEC y ANSI.</p>
+            </div>
+            <div class="service-card">
+                <h3>Plan de Trabajo (CRE)</h3>
+                <p>Elaboración y presentación oficial de la ruta crítica ante la autoridad.</p>
+            </div>
+            <div class="service-card">
+                <h3>Levantamiento Técnico</h3>
+                <p>Diagnóstico preciso basado en planos y realidad física de tus instalaciones.</p>
+            </div>
+            <div class="service-card">
+                <h3>Actualización de Proyecto</h3>
+                <p>Alineación total conforme a la NOM-001-SEDE-2012.</p>
+            </div>
+            <div class="service-card">
+                <h3>Unidad de Verificación (UVIE)</h3>
+                <p>Gestión de trámites con peritos bajo registro EMA.</p>
+            </div>
+                        <div class="service-card">
+                <h3>Gestoria</h3>
+                <p>Representacion especializada ante CFE.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <h2 style="margin-bottom: 30px;">¿Por qué confiar en Teams Código de Red?</h2>
+        <div class="why-grid">
+            <div class="why-item">
+                <i class="fas fa-user-shield"></i>
+                <h3>Experiencia Técnica</h3>
+                <p>Personal capacitado en la normatividad vigente.</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-comments"></i>
+                <h3>Claridad Profesional</h3>
+                <p>Complejidad técnica traducida en soluciones directas.</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-gavel"></i>
+                <h3>Compromiso</h3>
+                <p>Proteccion de la integridad operativa de tu infraestructura.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="cta-section">
+        <h2 class="section-title">¿Listo para asegurar la operación de tu empresa?</h2>
+        <a href="https://wa.me/+525660500435" target="_blank" class="btn btn-whatsapp">
+            <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+        </a>
+        <a href="form.html" class="btn btn-download">
+            <i class="fas fa-file-alt"></i> Iniciar Autodiagnóstico
+        </a>
+    </section>
+
+    <footer>
+        <p>&copy; 1996-2026 Teams Código de Red - Ingeniería de Corazón.</p>
+<p style="margin-top: 5px;"><i class="fas fa-location-dot"></i> Zumpango, Edo. de México.</p>
+        <p style="margin-top: 10px; opacity: 0.7;">Desing by MJ.Dev</p>
+    </footer>
+
+    <script>
+        // Lógica del botón "Ir arriba"
+        const miBoton = document.getElementById("btnArriba");
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 400 || document.documentElement.scrollTop > 400) {
+                miBoton.style.display = "block";
+            } else {
+                miBoton.style.display = "none";
+            }
+        };
+
+        function irArriba() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+
+</body>
+</html>
